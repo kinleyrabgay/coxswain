@@ -7,6 +7,14 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- **`cox pr-review` returned before the review was done** and printed it while still `preparing`, so findings only showed in the web UI. It now waits for each review and prints the full draft.
+
+### Added
+
+- **`cox pr-review <pr> --post`** posts each review to GitHub as soon as it is ready, with no question asked. It posts what the review suggests (comment or request changes); an AI approval is posted as a comment unless you pass `--event approve`, because an approval can satisfy branch protection.
+
 ### Changed
 
 - **Letter avatars**: bots show 1–3 letters (`TL`, `P`, `D`, `QA`, `R`, `SA`) in the web UI and the CLI. Templates use letters; emoji avatars from older setups show the bot's initials.
